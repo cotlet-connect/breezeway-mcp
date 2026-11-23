@@ -1,32 +1,68 @@
-# How to connect Breezeway to Claude Code, ChatGPT and any AI agent
+# Breezeway API integration and MCP server: connect Breezeway to ChatGPT, Claude and any AI agent
 
-**Yes, Claude, ChatGPT and other AI agents can work in your Breezeway account.** Cotlet.dev connects your signed-in Breezeway account to AI agents so you can create, assign, comment on and approve property tasks.
+Breezeway API integration and MCP server, unofficial, by Cotlet. Your AI works in your own signed-in Breezeway account: cleaning and maintenance tasks, properties, checklists and photos, reservations, costs and reports, on the same screens your login opens. No developer and no Breezeway API key needed. Cotlet is independent and is not affiliated with Breezeway.
 
-## What you can ask
+**Does Breezeway have an API or an MCP server?** Breezeway has a documented API with webhooks, but you get keys by request form, not in your account (checked 23 Nov 2026). It has no Zapier or Make app, no MCP server and no ChatGPT or Claude app; its own AI, Concierge, answers guest messages.
 
-> Read tomorrow's Breezeway tasks for Harbor House. Show unassigned tasks and deadlines without changing assignments.
+## What vacation rental managers ask their AI to do in Breezeway
 
-> Create a maintenance task for the broken boiler at Harbor House and assign it to Alex.
+| Job | Ask your AI | Make it repeat |
+|---|---|---|
+| Tasks from an owner email or guest message | "Create a maintenance task for the broken dishwasher at Lakeview 4 from this owner email and assign it to Tom. Show me first." | When a request comes in |
+| What is overdue or at risk | "List open tasks across all properties that are overdue or due before tomorrow's check-ins." | Daily |
+| Same-day turnovers | "Check today's same-day turnovers and confirm each one has a cleaning task and a cleaner." | Daily |
+| Photo check before arrival | "Check the photos from today's cleans and flag rooms with missing photos or items." | Daily |
+| Owner report | "Write the monthly report for the Harbor House owner from its tasks, photos and costs." | Monthly |
+| Cleaner pay | "Work out last week's pay per cleaner from task times, hourly for some and per job for others." | Weekly |
+| Costs into QuickBooks | "List last month's cleaning and maintenance costs per property, ready for QuickBooks bills." | Monthly |
+| Bulk changes | "Raise the cleaning pay rate by $5 on all 2-bedroom properties. Show me before you save." | When rates change |
+| Tasks and costs in a spreadsheet | "Put each week's completed tasks with property, cleaner and cost in my Google Sheet." | Your own endpoint, called from Google Sheets |
+| Billing check | "List the properties Breezeway bills me for and mark the ones I removed." | Monthly |
+| Leaving Breezeway | "Export properties, checklists and task history before I move to another tool." | Once |
 
-> Show the checklist and comments for the turnover task at Maple Cabin and summarize unresolved items.
+Your AI asks you before it sends, books or changes anything. Payments stay in your hands: Cotlet refuses payments.
 
-> Find unassigned cleaning tasks for Friday and propose suitable people without changing assignments.
+## Your own Breezeway API, built with Cotlet
 
-> Approve the completed inspection task for Harbor View after checking its checklist.
+Breezeway's API keys come by request, and you need a developer to use them. With Cotlet you build your own: your AI does the job once in your Cloud Browser, you save it as an endpoint, and you call it from Google Sheets, QuickBooks, Hostaway, Guesty, Zapier, Make, n8n, your own code.
+
+Examples you can build in a few minutes (none of them exists until you build it):
+
+| Endpoint you build | What it returns or does |
+|---|---|
+| `open-tasks` | open tasks across properties with due date and assignee |
+| `turnovers-today` | today's check-outs and check-ins with their cleaning tasks |
+| `completed-tasks` | completed tasks for a period with property, cleaner, time and cost |
+| `task-photos` | photos and checklist items of a task |
+| `costs-by-property` | cleaning and maintenance costs per property for a period |
+| `create-task` | creates a task on a property and assigns it (writes only after you allow it) |
+
+Call it with your Cotlet API key, JSON in and JSON out:
+
+```bash
+curl -X POST https://cotlet.dev/api/v1/custom/open-tasks \
+  -H "Authorization: Bearer $COTLET_API_KEY" -H "Content-Type: application/json" -d '{}'
+```
+
+Limits: one call runs up to 90 seconds, writes wait for your consent, payments are blocked. Start here: https://cotlet.dev/app/custom-api/new?app=breezeway
 
 ## Connect in 2 minutes
 
-Get your API key at https://cotlet.dev/app and export it as `COTLET_API_KEY`.
+Sign up at https://cotlet.dev, sign in to Breezeway once in your Cloud Browser, then add Cotlet to your AI.
+
+### Claude
+
+Settings → Connectors → Add custom connector, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev.
+
+### ChatGPT
+
+Open Plugins in ChatGPT, choose Create as a plugin, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev. No API key needed.
 
 ### Claude Code
 
 ```bash
 claude mcp add --transport http cotlet https://cotlet.dev/mcp/v1 --header "Authorization: Bearer $COTLET_API_KEY"
 ```
-
-### ChatGPT
-
-Settings → Apps → add connector URL `https://cotlet.dev/mcp/v1`, then sign in with Cotlet.dev. No API key needed.
 
 ### Cursor
 
@@ -83,39 +119,40 @@ python3 breezeway_agent.py tools     # list Cotlet.dev tools
 python3 breezeway_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
-## Questions from Breezeway users
-
+## Questions from Breezeway managers
 **Does Breezeway have an API?**
 
-Breezeway has a public REST API, but account holders request credentials through its developer form. Cotlet.dev works in your signed-in Breezeway account through a hosted connection, so you do not need a Breezeway API key.
+Yes, with webhooks, but you request keys by form and need a developer to use it (checked 23 Nov 2026). With Cotlet you build your own endpoints in your signed-in Breezeway account, no keys needed.
 
-**How do I connect Breezeway to ChatGPT?**
+**Does Breezeway work with Zapier, Make or ChatGPT?**
 
-Add Cotlet.dev in ChatGPT with the connector URL `https://cotlet.dev/mcp/v1/connect`, sign in to Breezeway once in your Cotlet.dev Cloud Browser, and ask ChatGPT in plain words.
+Breezeway has no Zapier or Make app and no ChatGPT or Claude app. Cotlet works in the ChatGPT and Claude apps and any MCP client, and your own endpoints work from Zapier, Make or n8n.
 
-**Can I use Claude with Breezeway?**
+**Can AI create Breezeway tasks from an owner email or guest message?**
 
-Yes. Add `https://cotlet.dev/mcp/v1/connect` as a custom connector in Claude, or use the Cotlet MCP server from Claude Code, and Claude can work with your Breezeway account.
+Yes. Your AI reads the message, creates the task on the right property and assigns it, after you check it.
 
-**Is there a Breezeway MCP server?**
+**Can AI flag Breezeway tasks at risk before check-in?**
 
-Breezeway has no official MCP server listed in its checked developer material. Cotlet.dev is a hosted MCP server that provides 13 Breezeway tools for ChatGPT, Claude and other AI agents.
+Yes. It lists open tasks that are overdue or due before the next check-in and checks that each same-day turnover has a cleaning task.
+
+**Can AI write my Breezeway owner reports?**
+
+Yes. It writes the month's report for each owner from tasks, photos and costs in Breezeway.
+
+**How do I get Breezeway costs into QuickBooks?**
+
+Your AI lists the month's cleaning and maintenance costs per property, ready for your QuickBooks bills or your bookkeeper.
 
 ## Find it on
 
-- [Breezeway on Cotlet.dev](https://cotlet.dev/integrations/breezeway-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=breezeway&utm_content=find)
+- [Breezeway MCP server on Cotlet.dev](https://cotlet.dev/integrations/breezeway-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=breezeway&utm_content=find)
+- [Breezeway API with Cotlet](https://cotlet.dev/integrations/api/breezeway?utm_source=github&utm_medium=readme&utm_campaign=breezeway&utm_content=find)
+- [Does Breezeway have an API or MCP server?](https://cotlet.dev/api-mcp-status/breezeway?utm_source=github&utm_medium=readme&utm_campaign=breezeway&utm_content=find)
 - [PyPI package breezeway-mcp](https://pypi.org/project/breezeway-mcp/)
-- [Odel](https://odel.app/modules/cotlet/breezeway)
-- [mcpbeat](https://mcpbeat.com/mcp-servers/cotlet/breezeway/)
-- [Step-by-step guide (PDF) on Internet Archive](https://archive.org/details/cotlet-connect-breezeway-to-ai-agents-guide)
 
-## Also works with
+## More short-term rental apps on Cotlet
 
-
-- [All apps connected through Cotlet.dev](https://github.com/cotlet-connect)
-
----
-
-More: https://cotlet.dev/integrations/breezeway-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=breezeway
-
-Start free: https://cotlet.dev/signup?app=breezeway&utm_source=github&utm_medium=readme&utm_campaign=breezeway
+- [Turno MCP](https://github.com/cotlet-connect/turno-mcp)
+- [ZenMaid MCP](https://github.com/cotlet-connect/zenmaid-mcp)
+- [BookingKoala MCP](https://github.com/cotlet-connect/bookingkoala-mcp)
