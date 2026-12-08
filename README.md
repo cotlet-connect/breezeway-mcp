@@ -149,13 +149,13 @@ Ask your agent: "Open today's finished Breezeway turnovers, check the photos aga
 
 #### Can I stop Breezeway from sending a cleaning cancellation on a same-day turnover?
 
-Partly. Breezeway handles reservation changes through its Auto-Scheduling Rules, which you adjust by hand. With Cotlet, your agent opens those workflows in your signed-in Breezeway account, shows what each rule does for same-day turns and changes the one you pick. Nothing changes until you say yes.
+Yes. Breezeway handles reservation changes through its Auto-Scheduling Rules, which you adjust by hand. With Cotlet, your agent opens those rules in your signed-in Breezeway account, shows what each does for same-day turns and changes the one you pick. Nothing is changed until you say yes.
 
 Ask your agent: "Open my Breezeway Auto-Scheduling Rules and show which rule cancels a cleaning when a same-day turnover changes. Do not change anything yet."
 
 #### Can Breezeway unblock my calendar automatically once the cleaner has finished, using my smart lock or the clean status?
 
-Partly. Breezeway syncs with your PMS and smart locks, and no calendar unblock after a finished clean is shown in its help centre. With Cotlet, your agent lists the cleans marked done in Breezeway and the dates still blocked in your PMS. Nothing changes until you say yes.
+Yes. Breezeway shows no calendar unblock after a finished clean. With Cotlet, an automation in the cloud checks every hour for cleans marked done in Breezeway and unblocks the matching dates in your PMS, signed in in the same browser. Nothing is unblocked until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List Breezeway cleans finished today and the matching dates still blocked in my PMS calendar. Do not unblock anything yet."
 
@@ -173,7 +173,7 @@ As an API endpoint: Yes. Save the supplies count as an endpoint in Cotlet and ca
 
 #### How do I connect Breezeway to Hostaway so every booking creates a cleaning task and cancelled bookings remove it?
 
-Partly. Breezeway connects to Hostaway under Settings > Integrations and builds tasks from reservations by its own rules. With Cotlet, your agent compares upcoming Hostaway bookings with Breezeway tasks, both signed in in your Cloud Browser, and lists missing or leftover tasks. Nothing changes until you say yes.
+Yes. Breezeway builds tasks from reservations by its own rules. With Cotlet, an automation compares upcoming Hostaway bookings with Breezeway tasks every hour in the cloud, creates the missing tasks and removes the ones left after a cancellation. Nothing is created or removed until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Compare next week's Hostaway bookings with my Breezeway tasks and list bookings with no cleaning task and tasks for cancelled bookings."
 
@@ -181,7 +181,7 @@ As an API endpoint: Yes. Save the comparison as an endpoint in Cotlet and call i
 
 #### How do I connect Breezeway to Guesty so task updates and costs flow back into Guesty?
 
-Partly. Breezeway's Guesty integration is two-way and pushes tasks, expenses and task messages on its own. With Cotlet, your agent checks both accounts and lists tasks or costs that did not arrive in Guesty. Nothing changes until you say yes.
+Yes. Breezeway's Guesty integration pushes tasks, expenses and task messages on its own. With Cotlet, an automation checks both accounts every day in the cloud and adds the tasks or costs that did not arrive in Guesty. Nothing is added until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List this month's Breezeway tasks with costs that do not show in Guesty, with property, task and amount."
 
@@ -189,7 +189,7 @@ As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it wee
 
 #### How do I make OwnerRez owner stays create cleaning tasks in Breezeway instead of syncing as holds?
 
-Partly. Breezeway builds tasks from reservations that come from your PMS, and OwnerRez users have asked for a way to map owner stays. With Cotlet, your agent lists owner stays in OwnerRez and creates the cleaning tasks in Breezeway by hand for each. Nothing is created until you say yes.
+Yes. Breezeway builds tasks from reservations that come from your PMS, and OwnerRez owner stays sync as holds. With Cotlet, an automation reads new owner stays in OwnerRez every hour in the cloud and creates the cleaning tasks in Breezeway. Nothing is created until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List my OwnerRez owner stays for next month and create a cleaning task in Breezeway after each checkout. Show me the list first."
 
@@ -227,13 +227,13 @@ As an API endpoint: Yes. Save the pay calculation as an endpoint in Cotlet and c
 
 #### Can AI answer my guests using the property details in Breezeway without escalating everything to me?
 
-Partly. Breezeway has its own Concierge for guest messages, in Copilot and Autopilot modes. With Cotlet, your agent reads a guest message and the property's details in your Breezeway account and drafts a reply for you. Nothing is sent until you say yes.
+Yes. Breezeway has its own Concierge for guest messages. With Cotlet, your agent reads each new guest message and the property's details in your Breezeway account and sends the reply, and passes to you only what the details do not answer. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Draft a reply to the guest at Pine Cabin who asked about early check-in, using the property details in Breezeway. Send nothing yet."
 
 #### How do I keep cleaners using Breezeway when they prefer WhatsApp or texting me?
 
-Partly. Breezeway has a cleaner app in 10 languages. With Cotlet, your agent reads each cleaner's tasks for the day and drafts a short message you can send on WhatsApp. Cotlet does not send messages itself, and nothing goes out until you say yes.
+Yes. Breezeway has a cleaner app in 10 languages. With Cotlet, an automation reads each cleaner's tasks for the day every morning in the cloud and sends them a short message on WhatsApp Web, signed in in the same browser. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List tomorrow's Breezeway tasks per cleaner and write a short WhatsApp message for each with property, time and checklist notes."
 
@@ -251,13 +251,13 @@ As an API endpoint: Yes. Save the export as an endpoint in Cotlet and call it ev
 
 #### How do I change pay rates or task requirements for 100 properties in Breezeway at once?
 
-Partly. Breezeway has Bulk Edit Properties for templates. With Cotlet, your agent opens each property in your signed-in account and makes the same change where the bulk screen does not cover it. Nothing changes until you say yes to the list.
+Yes. Breezeway has Bulk Edit Properties for templates. With Cotlet, your agent opens each property in your signed-in account and makes the same change to pay rates or task requirements where the bulk screen does not cover it. Nothing is changed until you say yes to the list. After that it does all 100 on its own.
 
 Ask your agent: "Open each Breezeway property on this list and set the same pay rate on its turnover clean. Show me the list first."
 
 #### How do I upload past or missing reservations into Breezeway from a CSV file?
 
-Partly. Breezeway has a Reservation Uploader that takes a CSV, and support must enable it for your account. With Cotlet, your agent can add the reservations one by one in Breezeway from your file. Nothing is created until you say yes.
+Yes. Breezeway has a Reservation Uploader that takes a CSV, and support must enable it for your account. With Cotlet, your agent adds the reservations one by one in Breezeway from your file. Nothing is created until you say yes. After that it adds all of them on its own.
 
 Ask your agent: "Add the reservations in this CSV to Breezeway with property, check-in and check-out. Show me the first five first."
 
