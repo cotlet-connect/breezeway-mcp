@@ -143,7 +143,7 @@ As an API endpoint: Yes. Save the overdue check as an endpoint in Cotlet and cal
 
 #### Can AI check the photos my cleaners upload in Breezeway and flag a missing item or a dirty room before the guest arrives?
 
-Partly. Breezeway checklists can require photos, and a cleaner uploads them from the mobile app. With Cotlet, your agent opens the finished task, looks at the photos and checklist and flags missing photos or items it can see. It cannot smell or touch the room.
+Yes. Breezeway checklists can require photos, and a cleaner uploads them from the mobile app. With Cotlet, your agent opens the finished task, looks at the photos and checklist and flags missing photos, missing items or a room that looks dirty. An automation can run this every hour in the cloud. It cannot smell or touch the room.
 
 Ask your agent: "Open today's finished Breezeway turnovers, check the photos against each checklist and list any missing photo or visible problem."
 
@@ -163,7 +163,7 @@ As an API endpoint: Yes. Save the finished-cleans list as an endpoint in Cotlet 
 
 #### Can Breezeway deduct standard supplies like paper towels from inventory on every clean without the cleaner entering them?
 
-Partly. Breezeway has inventory tracking and supply markups, and the cleaner records supplies on the task. With Cotlet, your agent reads the supplies used on finished tasks and the stock left per property, and lists what to reorder. It does not change how the app counts.
+Partly. Breezeway has inventory tracking and supply markups, and the cleaner records supplies on the task. With Cotlet, your agent reads the supplies used on finished tasks and the stock left per property, and lists what to reorder. Cotlet cannot make Breezeway deduct supplies by itself. It does not change how the app counts.
 
 Ask your agent: "From this week's finished Breezeway tasks, add up the supplies used per property and list which ones need reordering."
 
@@ -203,7 +203,7 @@ As an API endpoint: Yes. Save the monthly cost read as an endpoint in Cotlet and
 
 #### Why is Breezeway still billing me for a property I removed, and how do I audit what I am charged per property?
 
-Partly. Breezeway bills per property from the connected PMS. With Cotlet, your agent lists the properties active in your signed-in Breezeway account next to the ones in your PMS, so you can see which is still counted. Cotlet cannot change your billing, and it does not pay.
+Yes. Breezeway bills per property from the connected PMS. With Cotlet, your agent lists the properties active in your signed-in Breezeway account next to the ones in your signed-in PMS, so you can see which is still counted. An automation can repeat this each month in the cloud. Cotlet cannot change your billing, and it does not pay.
 
 Ask your agent: "List every property in my Breezeway account with its status and compare it with my PMS property list. Show which ones look removed."
 
@@ -219,7 +219,7 @@ As an API endpoint: Yes. Save the monthly property read as an endpoint in Cotlet
 
 #### Can AI work out what each cleaner should be paid from Breezeway task times when some are hourly and some per job?
 
-Partly. Breezeway Payments can pay per task, hourly or at a piece rate on completion. With Cotlet, your agent reads each cleaner's finished tasks and times in Breezeway and works out what each should get. Cotlet does not pay anyone.
+Yes. Breezeway Payments can pay per task, hourly or at a piece rate on completion. With Cotlet, your agent reads each cleaner's finished tasks and times in Breezeway and works out what each should get, as a table or Google Sheet. An automation can do it every week in the cloud. Cotlet does not pay anyone.
 
 Ask your agent: "From last week's finished Breezeway tasks, work out each cleaner's pay. Hourly for Ana and Leo, per job for the rest."
 
